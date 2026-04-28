@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Im Angebot – Lebensmittel mit zweiter Chance</title>
+  <meta name="description" content="Discount-Lebensmittelhändler und Deutschlands Nr. 1 B2B-Partner für Kühl- und Tiefkühlware. 8+ Filialen in Mitteldeutschland." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #FFFFFF;
+      --red-dark: #E8E8E8;
+      --yellow: #FDC400;
+      --yellow-dark: #D4A600;
+      --black: #111111;
+      --gray: #F5F5F5;
+      --gray-dark: #6B7280;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { overflow-x: clip; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── NAVBAR ── */
+    header {
+      background: var(--red);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--yellow);
+      border-radius: 6px;
+      padding: 0 0.85rem 0 0.7rem;
+      height: 42px;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .logo:hover {
+      background: var(--yellow-dark);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      transform: translateY(-1px);
+    }
+    .logo-house {
+      display: flex;
+      align-items: center;
+      color: var(--black);
+      opacity: 0.7;
+    }
+    .logo-house svg { width: 16px; height: 16px; }
+    .logo-text {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--black);
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--black);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--yellow); }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-top: 1px solid rgba(0,0,0,0.1);
+      padding: 1rem 1.5rem;
+      gap: 0.75rem;
+    }
+    .mobile-menu a {
+      color: var(--black);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.5rem 0;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--yellow); }
+    .mobile-menu.open { display: flex; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+    }
+
+    /* ── SECTIONS ── */
+    section { width: 100%; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-label {
+      width: 48px;
+      height: 6px;
+      background: var(--black);
+      border-radius: 3px;
+      margin-bottom: 1rem;
+    }
+    .section-label.yellow { background: var(--yellow); }
+    .section-label.center { margin: 0 auto 1rem; }
+
+    h1, h2, h3 { line-height: 1.2; font-weight: 900; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+    h3 { font-size: 1.2rem; }
+
+    /* ── HERO (Scroll-driven Frame Animation) ── */
+    #hero-wrapper {
+      position: relative;
+      height: 160vh;
+      background: white;
+    }
+
+    #hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: white;
+    }
+
+    #heroCanvas {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-height: 90vh;
+      max-width: 78vw;
+      width: auto;
+      height: auto;
+      z-index: 1;
+      display: block;
+    }
+
+    /* Scroll-Fortschrittsbalken oben */
+    #scrollBar {
+      position: absolute;
+      top: 0; left: 0;
+      height: 3px;
+      background: var(--yellow);
+      width: 0%;
+      z-index: 10;
+      will-change: width;
+    }
+
+    /* Gelber Akzentstreifen unten */
+    .hero-accent-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--yellow);
+      z-index: 10;
+    }
+
+    .hero-content {
+      position: absolute;
+      top: 0;
+      left: 44vw;
+      bottom: 0;
+      width: 48vw;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .hero-text-box { max-width: 100%; }
+
+    .hero-text-box h1 {
+      color: var(--black);
+      font-size: clamp(2.8rem, 4.5vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      text-shadow: none;
+      margin-bottom: 0;
+      letter-spacing: -0.02em;
+    }
+
+    /* Skip-Knopf – mittig, höher positioniert */
+    #skipHero {
+      position: absolute;
+      bottom: 6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.14);
+      border-radius: 999px;
+      padding: 0.55rem 1.3rem 0.55rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #555;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s, opacity 0.3s;
+      white-space: nowrap;
+    }
+    #skipHero svg { width: 13px; height: 13px; flex-shrink: 0; }
+    #skipHero:hover { background: rgba(0,0,0,0.11); color: var(--black); }
+
+    /* Split-Sektion Fly-in von unten */
+    #split-section.hero-fly-init {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 9;
+      transform: translateY(100%);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #split-section.hero-fly-in {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 9;
+      transform: translateY(0%);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (max-width: 768px) {
+      #heroCanvas {
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 96vw;
+        max-height: 58vh;
+      }
+      .hero-content {
+        top: auto; left: 0; right: 0; bottom: 7rem;
+        width: 100%;
+        padding: 0 1.5rem;
+        justify-content: center;
+        text-align: center;
+      }
+      .hero-text-box h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); }
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-yellow { background: var(--yellow); color: var(--black); }
+    .btn-yellow:hover { background: var(--yellow-dark); }
+    .btn-outline { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.7); }
+    .btn-outline:hover { background: white; color: var(--black); }
+    .btn-red { background: var(--black); color: white; }
+    .btn-red:hover { background: var(--gray-dark); }
+
+    /* ── ÜBER UNS ── */
+    #ueber-uns { background: white; }
+    .ueber-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .ueber-text p { color: var(--gray-dark); font-size: 1.05rem; margin-top: 1rem; line-height: 1.8; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .stat-card {
+      background: var(--gray);
+      border-radius: 8px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border-bottom: 4px solid var(--yellow);
+    }
+    .stat-value { font-size: 1.3rem; font-weight: 900; color: var(--black); line-height: 1.2; }
+    .stat-desc { font-size: 0.8rem; color: var(--gray-dark); margin-top: 0.35rem; }
+
+    @media (max-width: 768px) {
+      .ueber-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── B2B SERVICES ── */
+    #b2b { background: var(--black); }
+    #b2b .section-inner { text-align: center; }
+    #b2b h2 { color: white; }
+    .b2b-subtitle { color: var(--yellow); font-size: 1.2rem; font-weight: 700; margin: 0.5rem 0 1rem; }
+    .b2b-intro { color: rgba(255,255,255,0.8); max-width: 680px; margin: 0 auto 3rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+    .service-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 1.5rem 1rem;
+      text-align: left;
+      transition: background 0.2s;
+    }
+    .service-card:hover { background: rgba(255,255,255,0.14); }
+    .service-icon { color: var(--yellow); margin-bottom: 1rem; }
+    .service-icon svg { width: 32px; height: 32px; }
+    .service-card h3 { color: white; font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .service-card p { color: rgba(255,255,255,0.75); font-size: 0.82rem; line-height: 1.6; }
+
+    @media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* ── MISSION ── */
+    #mission { background: var(--yellow); }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .mission-text h2 { color: var(--black); }
+    .mission-text p { color: rgba(0,0,0,0.7); margin-top: 1rem; line-height: 1.8; }
+    .mission-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .mission-stat { text-align: center; }
+    .mission-stat-value { font-size: 1.2rem; font-weight: 900; color: var(--black); }
+    .mission-stat-desc { font-size: 0.8rem; color: rgba(0,0,0,0.6); margin-top: 0.25rem; }
+
+    .award-card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      border-left: 8px solid var(--black);
+    }
+    .award-header { display: flex; gap: 1rem; align-items: flex-start; }
+    .award-icon {
+      background: var(--black);
+      color: white;
+      border-radius: 50%;
+      padding: 0.75rem;
+      flex-shrink: 0;
+    }
+    .award-icon svg { width: 32px; height: 32px; }
+    .award-tag { font-size: 0.7rem; font-weight: 700; color: var(--gray-dark); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.35rem; }
+    .award-card h3 { font-size: 1.25rem; color: var(--black); margin-bottom: 0.75rem; }
+    .award-card p { font-size: 0.875rem; color: var(--gray-dark); line-height: 1.7; }
+
+    @media (max-width: 768px) { .mission-grid { grid-template-columns: 1fr; } }
+
+    /* ── FILIALEN PREVIEW ── */
+    #filialen-preview { background: var(--gray); }
+    .filialen-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .filialen-header h2 { color: var(--black); }
+    .filialen-header p { color: var(--gray-dark); margin-top: 0.35rem; }
+
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .store-card {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: box-shadow 0.2s;
+    }
+    .store-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+    .store-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+    .store-city { font-size: 1.1rem; font-weight: 900; color: var(--black); }
+    .badge { background: var(--black); color: white; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; }
+    .store-address { font-size: 0.875rem; color: var(--gray-dark); line-height: 1.6; }
+    .store-hours { font-size: 0.78rem; color: var(--gray-dark); border-top: 1px solid #eee; padding-top: 0.75rem; margin-top: 0.75rem; }
+    .store-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--black);
+      transition: color 0.2s;
+    }
+    .store-link:hover { color: var(--gray-dark); }
+    .store-link svg { width: 16px; height: 16px; }
+
+    @media (max-width: 900px) { .stores-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .stores-grid { grid-template-columns: 1fr; } }
+
+    /* ── CTA BANNER ── */
+    #cta-banner { background: var(--black); text-align: center; }
+    #cta-banner h2 { color: white; margin-bottom: 1rem; }
+    #cta-banner p { color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto 2rem; font-size: 1.05rem; }
+
+    /* ── KONTAKT ── */
+    #kontakt { background: white; }
+    .kontakt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--black); }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--black);
+      background: white;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--black);
+      box-shadow: 0 0 0 3px rgba(0,0,0,0.08);
+    }
+    textarea { resize: vertical; min-height: 130px; }
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--black);
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--gray-dark); }
+    .form-success {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .contact-info {
+      background: var(--gray);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .contact-info h3 { margin-bottom: 1.5rem; }
+    .contact-item { display: flex; gap: 0.75rem; margin-bottom: 1.25rem; }
+    .contact-item svg { width: 20px; height: 20px; color: var(--black); flex-shrink: 0; margin-top: 2px; }
+    .contact-label { font-size: 0.75rem; font-weight: 700; color: var(--black); text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-value { font-size: 0.9rem; color: var(--gray-dark); margin-top: 0.15rem; }
+    .contact-value a { color: var(--black); }
+    .contact-value a:hover { color: var(--gray-dark); }
+
+    .b2b-reasons {
+      background: var(--black);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-top: 1.5rem;
+    }
+    .b2b-reasons h3 { color: white; margin-bottom: 1.25rem; }
+    .reason-item { display: flex; gap: 0.75rem; margin-bottom: 0.9rem; align-items: flex-start; }
+    .reason-num {
+      background: var(--yellow);
+      color: var(--black);
+      border-radius: 50%;
+      width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 900;
+      flex-shrink: 0;
+    }
+    .reason-text { font-size: 0.875rem; color: rgba(255,255,255,0.9); }
+
+    @media (max-width: 768px) {
+      .kontakt-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    footer { background: var(--black); color: white; }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 1.5rem;
+    }
+    .footer-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--yellow);
+      border-radius: 6px;
+      padding: 0 0.75rem 0 0.6rem;
+      height: 38px;
+    }
+    .footer-logo-badge svg { width: 15px; height: 15px; color: var(--black); opacity: 0.7; }
+    .footer-logo-badge span { font-size: 0.95rem; font-weight: 900; color: var(--black); letter-spacing: -0.01em; text-transform: uppercase; }
+    .footer-tagline { font-size: 0.875rem; color: #9ca3af; margin-top: 1rem; max-width: 220px; }
+    .footer-title { font-weight: 700; color: var(--yellow); margin-bottom: 1rem; font-size: 0.95rem; }
+    address { font-style: normal; font-size: 0.875rem; color: #9ca3af; line-height: 1.8; }
+    address a { color: #9ca3af; transition: color 0.2s; }
+    address a:hover { color: white; }
+    .footer-social a { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: #9ca3af; transition: color 0.2s; }
+    .footer-social a:hover { color: white; }
+    .footer-social svg { width: 20px; height: 20px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #6b7280; flex-wrap: wrap; gap: 0.75rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: #6b7280; transition: color 0.2s; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    /* ── KONZEPT / TIMELINE ── */
+    #konzept-section { display: none; }
+    .page-hero {
+      background: var(--black);
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    .page-hero h1 { color: white; }
+    .page-hero p { color: rgba(255,255,255,0.85); margin-top: 0.75rem; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+    .timeline { position: relative; max-width: 720px; margin: 0 auto; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: rgba(0,0,0,0.15);
+    }
+    .timeline-item { position: relative; padding-left: 60px; margin-bottom: 2rem; }
+    .timeline-dot {
+      position: absolute;
+      left: 16px;
+      top: 4px;
+      width: 16px; height: 16px;
+      background: var(--black);
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 0 0 2px var(--black);
+    }
+    .timeline-year {
+      display: inline-block;
+      background: var(--black);
+      color: white;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.35rem;
+    }
+    .timeline-text { font-size: 0.9rem; color: var(--gray-dark); line-height: 1.6; }
+
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .value-card {
+      background: white;
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-top: 4px solid var(--yellow);
+    }
+    .value-card .icon { color: var(--black); margin: 0 auto 1rem; }
+    .value-card .icon svg { width: 32px; height: 32px; }
+    .value-card h3 { margin-bottom: 0.75rem; }
+    .value-card p { font-size: 0.875rem; color: var(--gray-dark); line-height: 1.7; }
+
+    @media (max-width: 768px) { .values-grid { grid-template-columns: 1fr; } }
+
+    /* ── NAV ACTIVE STATES ── */
+    .nav-links a.active { color: var(--yellow); }
+
+    /* ── GOOEY NAV ── */
+    :root {
+      --linear-ease: linear(0,0.068,0.19 2.7%,0.804 8.1%,1.037,1.199 13.2%,1.245,1.27 15.8%,1.274,1.272 17.4%,1.249 19.1%,0.996 28%,0.949,0.928 33.3%,0.926,0.933 36.8%,1.001 45.6%,1.013,1.019 50.8%,1.018 54.4%,1 63.1%,0.995 68%,1.001 85%,1);
+      --gn-c1: var(--yellow);
+      --gn-c2: var(--yellow-dark);
+      --gn-c3: var(--black);
+      --gn-c4: #FFD740;
+    }
+    .gooey-nav-container {
+      position: relative;
+    }
+    @media (max-width: 768px) { .gooey-nav-container { display: none; } }
+
+    .gooey-pill {
+      position: absolute;
+      border-radius: 100vw;
+      background: var(--yellow);
+      pointer-events: none;
+      z-index: 0;
+      box-shadow: 0 2px 10px rgba(255,200,0,0.35);
+    }
+
+    .gooey-nav-container .nav-links {
+      position: relative;
+      z-index: 1;
+    }
+    .gooey-nav-container .nav-links li {
+      border-radius: 100vw;
+    }
+    .gooey-nav-container .nav-links a {
+      display: inline-block;
+      padding: 0.45em 1.1em;
+      border-radius: 100vw;
+      color: var(--gray-dark) !important;
+      font-weight: 600;
+      transition: color 0.25s ease;
+      position: relative;
+      z-index: 1;
+    }
+    .gooey-nav-container .nav-links li.gn-active a {
+      color: var(--black) !important;
+      font-weight: 700;
+    }
+
+    /* ── GOOEY PARTICLES ── */
+    .gn-particle {
+      display: block;
+      opacity: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 100%;
+      transform-origin: center;
+      position: absolute;
+      pointer-events: none;
+      z-index: 10;
+      animation: gn-particle var(--time, 1.2s) ease 1 -350ms;
+    }
+    .gn-point {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 100%;
+      background: var(--color, var(--yellow));
+      animation: gn-point var(--time, 1.2s) ease 1 -350ms;
+    }
+    @keyframes gn-particle {
+      0%   { transform: rotate(0deg) translate(var(--start-x), var(--start-y)); opacity: 1; animation-timing-function: cubic-bezier(0.55,0,1,0.45); }
+      70%  { transform: rotate(calc(var(--rotate)*0.5)) translate(calc(var(--end-x)*1.2),calc(var(--end-y)*1.2)); opacity: 1; animation-timing-function: ease; }
+      85%  { transform: rotate(calc(var(--rotate)*0.66)) translate(var(--end-x),var(--end-y)); opacity: 1; }
+      100% { transform: rotate(calc(var(--rotate)*1.2)) translate(calc(var(--end-x)*0.5),calc(var(--end-y)*0.5)); opacity: 0; }
+    }
+    @keyframes gn-point {
+      0%   { transform: scale(0); opacity: 0; animation-timing-function: cubic-bezier(0.55,0,1,0.45); }
+      25%  { transform: scale(calc(var(--scale)*0.25)); opacity: 0.6; }
+      65%  { transform: scale(var(--scale)); opacity: 1; animation-timing-function: ease; }
+      85%  { transform: scale(var(--scale)); opacity: 1; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* ── SPLIT SECTION ── */
+    #split-section { width: 100%; overflow: hidden; }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 3px 1fr;
+      min-height: 400px;
+    }
+    .split-divider { background: var(--yellow); align-self: stretch; }
+    .split-panel {
+      position: relative;
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+    .split-panel:hover { transform: scale(1.025); z-index: 1; box-shadow: 0 16px 56px rgba(0,0,0,0.2); }
+    .split-panel.private { background: var(--yellow); }
+    .split-panel.b2b-panel { background: var(--black); }
+    .split-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .split-panel.private .split-icon { background: var(--black); color: var(--yellow); }
+    .split-panel.b2b-panel .split-icon { background: var(--yellow); color: var(--black); }
+    .split-icon svg { width: 32px; height: 32px; }
+    .split-label {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; margin-bottom: 0.6rem;
+    }
+    .split-panel.private .split-label { color: rgba(0,0,0,0.55); }
+    .split-panel.b2b-panel .split-label { color: var(--yellow); }
+    .split-panel h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 1rem; }
+    .split-panel.private h2 { color: var(--black); }
+    .split-panel.b2b-panel h2 { color: white; }
+    .split-panel > p { font-size: 1rem; line-height: 1.75; max-width: 400px; }
+    .split-panel.private > p { color: rgba(0,0,0,0.7); }
+    .split-panel.b2b-panel > p { color: rgba(255,255,255,0.72); }
+    .split-cta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 2rem; padding: 0.85rem 1.75rem;
+      border-radius: 6px; font-weight: 800; font-size: 0.95rem;
+      text-decoration: none; align-self: flex-start;
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.3s ease 0.05s, transform 0.3s ease 0.05s, background 0.2s;
+    }
+    .split-panel:hover .split-cta { opacity: 1; transform: translateY(0); }
+    .split-panel.private .split-cta { background: var(--black); color: var(--yellow); }
+    .split-panel.private .split-cta:hover { background: #333; }
+    .split-panel.b2b-panel .split-cta { background: var(--yellow); color: var(--black); }
+    .split-panel.b2b-panel .split-cta:hover { background: var(--yellow-dark); }
+
+    /* ── SECTION DIVIDER BANNERS ── */
+    .section-divider {
+      padding: 0.85rem 2rem;
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .section-divider.private { background: var(--yellow); color: var(--black); }
+    .section-divider.b2b { background: var(--black); color: var(--yellow); }
+    .section-divider svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    @media (max-width: 768px) {
+      .split-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 3px 1fr; min-height: auto; }
+      .split-divider { align-self: auto; height: 3px; }
+      .split-panel { padding: 3rem 1.5rem; }
+      .split-cta { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SCROLL REVEAL — Expo-Out ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-52px); transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(52px); transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── HERO WORD ANIMATION ── */
+    @keyframes word-up {
+      from { transform: translateY(115%); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    .hero-text-box h1 { overflow: visible; }
+    .hero-word-wrap { display: inline-block; overflow: hidden; vertical-align: bottom; }
+    .hero-word { display: inline-block; animation: word-up 0.95s cubic-bezier(0.16,1,0.3,1) both; }
+
+    /* ── GRADIENT TEXT ── */
+    .text-gradient {
+      background: linear-gradient(135deg, #FFC800 0%, #FFE569 55%, #FFC800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% 200%;
+      animation: gradient-shift 4s ease infinite;
+    }
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50%       { background-position: 100% 50%; }
+    }
+
+    /* ── BUTTON SHIMMER ── */
+    .btn-yellow { position: relative; overflow: hidden; }
+    .btn-yellow::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -80%;
+      width: 55%; height: 200%;
+      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.5) 50%, transparent 65%);
+      transform: skewX(-15deg);
+      transition: left 0.6s ease;
+      pointer-events: none;
+    }
+    .btn-yellow:hover::after { left: 130%; }
+
+    /* ── STAT CARDS — Glow Hover ── */
+    .stat-card { transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, border-color 0.35s ease; cursor: default; }
+    .stat-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 36px rgba(255,200,0,0.28); border-bottom-color: var(--yellow-dark); }
+
+    /* ── SERVICE CARDS — 3D Tilt ready ── */
+    .service-card { transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, background 0.2s; will-change: transform; }
+    .service-card:hover { box-shadow: 0 20px 56px rgba(0,0,0,0.4); background: rgba(255,255,255,0.16); }
+
+    /* ── STORE CARDS — Gradient Sweep ── */
+    .store-card { position: relative; overflow: hidden; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease; }
+    .store-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,200,0,0.1) 0%, transparent 65%);
+      opacity: 0; transition: opacity 0.4s ease; pointer-events: none; z-index: 0;
+    }
+    .store-card:hover::before { opacity: 1; }
+    .store-card:hover { transform: translateY(-4px); box-shadow: 0 14px 44px rgba(0,0,0,0.11); }
+    .store-card > * { position: relative; z-index: 1; }
+
+    /* ── ANIMATED SECTION LABEL ── */
+    .section-label { width: 0; transition: width 0.65s cubic-bezier(0.16,1,0.3,1) 0.15s; }
+    .section-label.visible { width: 48px; }
+
+    /* ── GRAIN TEXTURE (dark sections) ── */
+    @keyframes grain {
+      0%,100% { transform: translate(0,0); }
+      20% { transform: translate(-3%,-1%); }
+      40% { transform: translate(3%,2%); }
+      60% { transform: translate(-2%,3%); }
+      80% { transform: translate(2%,-2%); }
+    }
+    #b2b, #cta-banner { position: relative; }
+    #b2b::before, #cta-banner::before {
+      content: ''; position: absolute; inset: -50%; width: 200%; height: 200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+      opacity: 0.045; pointer-events: none; z-index: 0;
+      animation: grain 0.9s steps(2) infinite;
+    }
+    #b2b .section-inner, #cta-banner .section-inner,
+    #b2b .services-grid, #b2b h2, #b2b .b2b-subtitle,
+    #b2b .b2b-intro { position: relative; z-index: 1; }
+
+    /* ── AWARD CARD — Float ── */
+    @keyframes float-card {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-7px); }
+    }
+    .award-card { animation: float-card 5.5s ease-in-out infinite; }
+
+    /* ── SECTION DIVIDER — Pulse Icon ── */
+    @keyframes pulse-icon { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+    .section-divider svg { animation: pulse-icon 2.5s ease-in-out infinite; }
+
+    /* ── MOBILE MENU — Slide ── */
+    .mobile-menu {
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      border-top: 1px solid rgba(0,0,0,0.1);
+      padding: 0 1.5rem;
+      gap: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.16,1,0.3,1), padding 0.45s cubic-bezier(0.16,1,0.3,1);
+    }
+    .mobile-menu.open { max-height: 320px; padding: 1rem 1.5rem; gap: 0.75rem; }
+    .mobile-menu a { color: var(--black); font-weight: 600; font-size: 0.95rem; padding: 0.5rem 0; transition: color 0.2s; }
+    .mobile-menu a:hover { color: var(--yellow); }
+
+    /* ── SPLIT PANEL — Enhanced hover ── */
+    .split-panel.private:hover  { background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-dark) 100%); }
+    .split-panel.b2b-panel:hover { background: linear-gradient(135deg, #1a1a1a 0%, var(--black) 100%); }
+
+    /* ── VALUE CARDS / AWARD ── */
+    .value-card { transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease; }
+    .value-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+
+    /* ── BUBBLE CARDS (Split-Sektion) ── */
+    #split-section {
+      background: #0a0a0a;
+      padding: 4.5rem 1.5rem;
+      overflow: visible;
+      min-height: auto;
+      width: 100%;
+    }
+    .bubbles-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+    .bubble-card {
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease;
+    }
+    .bubble-private {
+      background: var(--yellow);
+      box-shadow: 0 8px 40px rgba(255,200,0,0.2);
+    }
+    .bubble-b2b {
+      background: #181818;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    }
+    .bubble-card:hover { transform: translateY(-8px); }
+    .bubble-private:hover { box-shadow: 0 24px 64px rgba(255,200,0,0.35); }
+    .bubble-b2b:hover { box-shadow: 0 24px 64px rgba(0,0,0,0.7); }
+
+    /* Shimmer auf bubble-b2b */
+    .bubble-b2b::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255,200,0,0.06) 0%, transparent 55%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .bubble-b2b:hover::after { opacity: 1; }
+
+    .bubble-icon {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 2rem;
+      flex-shrink: 0;
+    }
+    .bubble-private .bubble-icon { background: var(--black); color: var(--yellow); }
+    .bubble-b2b .bubble-icon     { background: var(--yellow); color: var(--black); }
+    .bubble-icon svg { width: 28px; height: 28px; }
+
+    .bubble-label {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .bubble-private .bubble-label { color: rgba(0,0,0,0.45); }
+    .bubble-b2b .bubble-label     { color: var(--yellow); }
+
+    .bubble-card h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+    .bubble-private h2 { color: var(--black); }
+    .bubble-b2b h2     { color: white; }
+
+    .bubble-card p {
+      font-size: 1rem;
+      line-height: 1.75;
+      flex-grow: 1;
+      margin-bottom: 2.5rem;
+    }
+    .bubble-private p { color: rgba(0,0,0,0.62); }
+    .bubble-b2b p     { color: rgba(255,255,255,0.68); }
+
+    .bubble-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 100vw;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      align-self: flex-start;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .bubble-private .bubble-cta { background: var(--black); color: var(--yellow); }
+    .bubble-private .bubble-cta:hover { background: #2a2a2a; }
+    .bubble-b2b .bubble-cta     { background: var(--yellow); color: var(--black); }
+    .bubble-b2b .bubble-cta:hover { background: var(--yellow-dark); }
+
+    /* Shimmer auf bubble-cta */
+    .bubble-cta::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -80%;
+      width: 55%; height: 200%;
+      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%);
+      transform: skewX(-15deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .bubble-cta:hover::after { left: 130%; }
+
+    /* ── MARQUEE DIVIDER ── */
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-25%); }
+    }
+    .marquee-divider {
+      background: var(--black);
+      padding: 0.65rem 0;
+      overflow: hidden;
+      opacity: 0.28;
+    }
+    .marquee-track {
+      display: flex;
+      animation: marquee-scroll 28s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track span {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 0 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    @media (max-width: 680px) {
+      #split-section { padding: 3rem 1rem; }
+      .bubbles-wrap { grid-template-columns: 1fr; gap: 1rem; }
+      .bubble-card { padding: 2.5rem 2rem; }
+    }
+
+    /* â”€â”€ PAGE HERO VARIANTS â”€â”€ */
+    .page-hero-yellow { background: var(--yellow); }
+    .page-hero-yellow h1 { color: var(--black); }
+    .page-hero-yellow p { color: rgba(0,0,0,0.65); }
+
+    /* â”€â”€ ANGEBOTE GRID â”€â”€ */
+    .angebote-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .angebot-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border: 1px solid #f0f0f0;
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;
+    }
+    .angebot-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+    .angebot-img-wrap { position: relative; }
+    .angebot-img-placeholder {
+      height: 160px;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .angebot-badge-wrap {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .angebot-cat {
+      background: rgba(0,0,0,0.72);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 100vw;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .angebot-discount {
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100vw;
+    }
+    .angebot-body { padding: 1rem 1.25rem 1.25rem; }
+    .angebot-name { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--black); }
+    .angebot-mhd { font-size: 0.75rem; color: var(--gray-dark); margin-bottom: 0.75rem; }
+    .angebot-price { display: flex; align-items: baseline; gap: 0.5rem; }
+    .price-old { font-size: 0.875rem; color: var(--gray-dark); text-decoration: line-through; }
+    .price-new { font-size: 1.25rem; font-weight: 900; color: var(--black); }
+
+    /* â”€â”€ STAT MINI â”€â”€ */
+    .stat-row { display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start; }
+    .stat-mini { display: flex; flex-direction: column; }
+    .stat-mini-val { font-size: 2.25rem; font-weight: 900; line-height: 1; }
+    .stat-mini-label { font-size: 0.8rem; color: var(--gray-dark); margin-top: 0.3rem; }
+
+    @media (max-width: 900px) { .angebote-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .angebote-grid { grid-template-columns: 1fr; } }  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <nav>
+    <a href="#hero" class="logo" onclick="showPage('home')" aria-label="Zur Startseite">
+      <span class="logo-house" aria-hidden="true">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 9.75L12 3l9 6.75V21a1 1 0 01-1 1H5a1 1 0 01-1-1V9.75z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 22V12h6v10"/>
+        </svg>
+      </span>
+      <span class="logo-text">IM ANGEBOT</span>
+    </a>
+    <div class="gooey-nav-container" id="gooeyNavContainer">
+      <span class="gooey-pill" id="gooeyPill"></span>
+      <ul class="nav-links" id="navLinks">
+        <li id="gnli-home" class="gn-active"><a href="#" onclick="showPage('home'); return false;" id="nav-home">Startseite</a></li>
+        <li id="gnli-privat"><a href="#" onclick="showPage('privat'); return false;" id="nav-privat">Privatkunden</a></li>
+        <li id="gnli-b2b"><a href="#" onclick="showPage('b2b'); return false;" id="nav-b2b">Geschäftspartner</a></li>
+      </ul>
+    </div>
+    <button class="burger" onclick="toggleMenu()" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home'); closeMenu(); return false;">Startseite</a>
+    <a href="#" onclick="showPage('privat'); closeMenu(); return false;">Privatkunden</a>
+    <a href="#" onclick="showPage('b2b'); closeMenu(); return false;">Für Geschäftspartner</a>
+  </div>
+</header>
+
+<!-- ═══ HOMEPAGE ═══ -->
+<div id="page-home">
+
+  <!-- HERO (Scroll-driven Video) -->
+  <div id="hero-wrapper">
+    <div id="hero-sticky">
+      <canvas id="heroCanvas"></canvas>
+      <div id="scrollBar"></div>
+      <div class="hero-accent-bar"></div>
+
+      <div class="hero-content">
+        <div class="hero-text-box">
+          <h1>Guten Lebensmitteln eine zweite Chance geben</h1>
+        </div>
+      </div>
+
+      <button id="skipHero" aria-label="Animation überspringen">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+        <span>Überspringen</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SPLIT – PRIVAT / B2B -->
+  <section id="split-section">
+    <div class="bubbles-wrap">
+      <div class="bubble-card bubble-private reveal-left">
+        <div class="bubble-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <div class="bubble-label">Für Privatkunden</div>
+        <h2>Günstig einkaufen</h2>
+        <p>Täglich frische Angebote in 8+ Filialen – gut für den Geldbeutel, gut für die Umwelt.</p>
+        <a href="#" onclick="showPage('privat'); return false;" class="bubble-cta">
+          Jetzt entdecken
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+      <div class="bubble-card bubble-b2b reveal-right">
+        <div class="bubble-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <div class="bubble-label">Für Geschäftspartner</div>
+        <h2 class="text-gradient">Ware verwerten</h2>
+        <p>Deutschlands Nr. 1 B2B-Partner für kurzläufige Kühl- und Tiefkühlware – diskret, schnell, fair.</p>
+        <a href="#" onclick="showPage('b2b'); return false;" class="bubble-cta">
+          Partner werden
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜBER UNS -->
+  <section id="ueber-uns">
+    <div class="section-inner">
+      <div class="ueber-grid">
+        <div class="ueber-text reveal">
+          <div class="section-label"></div>
+          <h2>Wer wir sind</h2>
+          <p>Im Angebot OHG rettet täglich hochwertige Lebensmittel vor der Vernichtung. Wir kaufen Produkte kurz vor Ablauf des Mindesthaltbarkeitsdatums oder mit leichten Verpackungsschäden ein und verkaufen sie zu reduzierten Preisen – gut für Ihr Portemonnaie, gut für die Umwelt.</p>
+        </div>
+        <div class="reveal" style="transition-delay:0.15s">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" data-count="8" data-after="+ Filialen">8+ Filialen</div>
+              <div class="stat-desc">in Mitteldeutschland</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" data-count="1990" data-from="1975" data-before="Seit ">Seit 1990</div>
+              <div class="stat-desc">Erfahrung im Lebensmittelhandel</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">Ausgezeichnet</div>
+              <div class="stat-desc">mit "Zu gut für die Tonne"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONZEPT -->
+  <section style="background:var(--gray)">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:3rem" class="reveal">
+        <div class="section-label center"></div>
+        <h2>Unser Konzept</h2>
+        <p style="color:var(--gray-dark);max-width:560px;margin:.75rem auto 0">Wie wir guten Lebensmitteln eine zweite Chance geben – gut für Verbraucher, Hersteller und die Umwelt.</p>
+      </div>
+      <div class="ueber-grid">
+        <div class="reveal">
+          <div class="section-label"></div>
+          <h3 style="font-size:1.4rem;margin-bottom:.75rem">Unsere Mission</h3>
+          <p style="color:var(--gray-dark);line-height:1.8">Guten Lebensmitteln eine zweite Chance geben – das ist mehr als ein Slogan. Es ist unser täglicher Antrieb. Wir glauben, dass hochwertige Produkte nicht vernichtet werden sollten, nur weil das MHD naht oder eine Verpackung einen kleinen Makel hat.</p>
+        </div>
+        <div class="reveal" style="transition-delay:.15s">
+          <div class="section-label yellow"></div>
+          <h3 style="font-size:1.4rem;margin-bottom:.75rem">Unsere Vision</h3>
+          <p style="color:var(--gray-dark);line-height:1.8">Eine Welt, in der kein gutes Lebensmittel verschwendet wird. Im Angebot verbindet Hersteller, die Ware verwerten müssen, mit Verbrauchern, die qualitätsbewusst und preissensibel einkaufen wollen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEILENSTEINE -->
+  <section style="background:white">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:3rem" class="reveal">
+        <div class="section-label center"></div>
+        <h2>Meilensteine</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-year">1990</div><div class="timeline-text">Gründung in Grimma – erste Filiale eröffnet</div></div>
+        <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-year">1995</div><div class="timeline-text">Erweiterung auf 3 Filialen in der Region Leipzig</div></div>
+        <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-year">2003</div><div class="timeline-text">Start des B2B-Geschäfts: Kooperationen mit Lebensmittelherstellern</div></div>
+        <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-year">2010</div><div class="timeline-text">Aufbau eigener Lager- und Kühlkapazitäten bei Leipzig</div></div>
+        <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-year">2018</div><div class="timeline-text">Auszeichnung mit dem Bundespreis „Zu gut für die Tonne"</div></div>
+        <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-year">2022</div><div class="timeline-text">Expansion auf 8+ Filialen – stärkste Wachstumsphase</div></div>
+        <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-year">2024</div><div class="timeline-text">Deutschlands Nr. 1 B2B-Partner für Kühl- und Tiefkühlware</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WERTE -->
+  <section style="background:var(--black)">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:3rem" class="reveal">
+        <div class="section-label yellow center"></div>
+        <h2 style="color:white">Unsere Werte</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal"><div class="icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div><h3>Nachhaltigkeit</h3><p>Jedes gerettete Lebensmittel ist ein Schritt gegen Verschwendung und für die Umwelt.</p></div>
+        <div class="value-card reveal" style="transition-delay:.1s"><div class="icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div><h3>Qualität</h3><p>Nur einwandfreie Ware kommt in unsere Regale – trotz reduziertem Preis.</p></div>
+        <div class="value-card reveal" style="transition-delay:.2s"><div class="icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><h3>Partnerschaft</h3><p>Verlässliche, langfristige Beziehungen zu Herstellern und Lieferanten.</p></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- PRIVATKUNDEN PAGE -->
+<div id="page-privat" style="display:none">
+
+  <div class="page-hero page-hero-yellow">
+    <h1>Privatkunden</h1>
+    <p>Günstig einkaufen – gut für Sie, gut für die Umwelt</p>
+  </div>
+
+  <!-- NACHHALTIGKEIT -->
+  <section style="background:var(--gray)">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2.5rem" class="reveal">
+        <div class="section-label center"></div>
+        <h2>Nachhaltigkeit</h2>
+      </div>
+      <div class="ueber-grid">
+        <div class="reveal">
+          <div class="section-label"></div>
+          <h2>Unsere Mission</h2>
+          <p style="color:var(--gray-dark);margin-top:1rem;line-height:1.8">Guten Lebensmitteln eine zweite Chance geben – das ist mehr als ein Slogan. Jedes Produkt, das Sie bei uns kaufen, rettet wertvolle Ressourcen vor der Vernichtung.</p>
+        </div>
+        <div class="reveal" style="transition-delay:.15s">
+          <div class="section-label yellow"></div>
+          <h2>Ihr Beitrag</h2>
+          <p style="color:var(--gray-dark);margin-top:1rem;line-height:1.8">Wenn Sie bei Im Angebot einkaufen, verhindern Sie aktiv Lebensmittelverschwendung und schonen dabei Ihren Geldbeutel. Gut für Sie – gut für die Umwelt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WER WIR SIND -->
+  <section style="background:white">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2.5rem" class="reveal">
+        <div class="section-label center"></div>
+        <h2>Wer wir sind</h2>
+      </div>
+      <div class="ueber-grid">
+        <div class="reveal">
+          <p style="color:var(--gray-dark);line-height:1.9;font-size:1.05rem">Im Angebot OHG ist seit über 30 Jahren Ihr verlässlicher Lebensmitteldiscounter in Mitteldeutschland. Wir kaufen Ware mit kurzem MHD, Lagerüberschüsse und Produkte mit Verpackungsschäden direkt von Herstellern – und geben diese Ersparnis an Sie weiter.</p>
+        </div>
+        <div class="reveal" style="transition-delay:.15s">
+          <div class="stat-row">
+            <div class="stat-mini"><span class="stat-mini-val">8+</span><span class="stat-mini-label">Filialen</span></div>
+            <div class="stat-mini"><span class="stat-mini-val">30+</span><span class="stat-mini-label">Jahre Erfahrung</span></div>
+            <div class="stat-mini"><span class="stat-mini-val">Nr.1</span><span class="stat-mini-label">in der Region</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILIALEN -->
+  <section style="background:var(--gray)">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2rem" class="reveal">
+        <div class="section-label center"></div>
+        <h2>Unsere Filialen</h2>
+        <p style="color:var(--gray-dark);margin-top:.5rem">8+ Standorte in Mitteldeutschland</p>
+      </div>
+      <div style="background:var(--yellow);border-radius:12px;padding:1rem 2rem;display:flex;gap:3rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem" class="reveal">
+        <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.25rem">Montag – Freitag</div><div style="font-weight:900">07:00 – 20:00 Uhr</div></div>
+        <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.25rem">Samstag</div><div style="font-weight:900">07:00 – 16:00 Uhr</div></div>
+      </div>
+      <div class="stores-grid">
+        <div class="store-card reveal"><div class="store-card-header"><span class="store-city">Grimma</span><span class="badge">Hauptsitz</span></div><div class="store-address">Lausicker Str. 8<br>04668 Grimma<br>03437-9779966</div><div class="store-hours">Mo–Fr: 07:00–20:00 | Sa: 07:00–16:00</div><a href="https://maps.google.com/?q=Lausicker+Str.+8,+04668+Grimma" target="_blank" class="store-link"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Route planen</a></div>
+        <div class="store-card reveal" style="transition-delay:.05s"><div class="store-card-header"><span class="store-city">Leipzig</span></div><div class="store-address">Adresse wird ergänzt<br>Leipzig</div><div class="store-hours">Mo–Fr: 07:00–20:00 | Sa: 07:00–16:00</div><a href="https://maps.google.com/?q=Im+Angebot+Leipzig" target="_blank" class="store-link"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Route planen</a></div>
+        <div class="store-card reveal" style="transition-delay:.1s"><div class="store-card-header"><span class="store-city">Eilenburg</span></div><div class="store-address">Adresse wird ergänzt<br>04838 Eilenburg</div><div class="store-hours">Mo–Fr: 07:00–20:00 | Sa: 07:00–16:00</div><a href="https://maps.google.com/?q=Im+Angebot+Eilenburg" target="_blank" class="store-link"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Route planen</a></div>
+        <div class="store-card reveal" style="transition-delay:.15s"><div class="store-card-header"><span class="store-city">Oschatz</span></div><div class="store-address">Adresse wird ergänzt<br>04758 Oschatz</div><div class="store-hours">Mo–Fr: 07:00–20:00 | Sa: 07:00–16:00</div><a href="https://maps.google.com/?q=Im+Angebot+Oschatz" target="_blank" class="store-link"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Route planen</a></div>
+        <div class="store-card reveal" style="transition-delay:.2s"><div class="store-card-header"><span class="store-city">Lichtenstein</span></div><div class="store-address">Adresse wird ergänzt<br>09350 Lichtenstein</div><div class="store-hours">Mo–Fr: 07:00–20:00 | Sa: 07:00–16:00</div><a href="https://maps.google.com/?q=Im+Angebot+Lichtenstein" target="_blank" class="store-link"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Route planen</a></div>
+        <div class="store-card reveal" style="transition-delay:.25s"><div class="store-card-header"><span class="store-city">Bernburg</span></div><div class="store-address">Adresse wird ergänzt<br>06406 Bernburg</div><div class="store-hours">Mo–Fr: 07:00–20:00 | Sa: 07:00–16:00</div><a href="https://maps.google.com/?q=Im+Angebot+Bernburg" target="_blank" class="store-link"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Route planen</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP ANGEBOTE -->
+  <section style="background:white">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2.5rem" class="reveal">
+        <div class="section-label yellow center"></div>
+        <h2>Aktuelle Top Angebote</h2>
+        <p style="color:var(--gray-dark);margin-top:.5rem">Frisch eingetroffen – solange der Vorrat reicht</p>
+      </div>
+      <div class="angebote-grid">
+        <div class="angebot-card reveal">
+          <div class="angebot-img-wrap">
+            <div class="angebot-img-placeholder"><svg fill="none" viewBox="0 0 48 48" stroke="currentColor" style="width:48px;height:48px;opacity:.25"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7H8a2 2 0 00-2 2v26a2 2 0 002 2h32a2 2 0 002-2V23M34 3l11 11M34 3v11h11"/></svg></div>
+            <div class="angebot-badge-wrap"><span class="angebot-cat">Tiefkühl</span><span class="angebot-discount">–40%</span></div>
+          </div>
+          <div class="angebot-body">
+            <div class="angebot-name">Tiefkühl-Produkt</div>
+            <div class="angebot-mhd">MHD bald ablaufend</div>
+            <div class="angebot-price"><span class="price-old">4,99 €</span><span class="price-new">2,99 €</span></div>
+          </div>
+        </div>
+        <div class="angebot-card reveal" style="transition-delay:.05s">
+          <div class="angebot-img-wrap">
+            <div class="angebot-img-placeholder"><svg fill="none" viewBox="0 0 48 48" stroke="currentColor" style="width:48px;height:48px;opacity:.25"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7H8a2 2 0 00-2 2v26a2 2 0 002 2h32a2 2 0 002-2V23M34 3l11 11M34 3v11h11"/></svg></div>
+            <div class="angebot-badge-wrap"><span class="angebot-cat">Trockenware</span><span class="angebot-discount">–35%</span></div>
+          </div>
+          <div class="angebot-body">
+            <div class="angebot-name">Trockenware-Produkt</div>
+            <div class="angebot-mhd">Verpackungsschaden</div>
+            <div class="angebot-price"><span class="price-old">3,49 €</span><span class="price-new">2,29 €</span></div>
+          </div>
+        </div>
+        <div class="angebot-card reveal" style="transition-delay:.1s">
+          <div class="angebot-img-wrap">
+            <div class="angebot-img-placeholder"><svg fill="none" viewBox="0 0 48 48" stroke="currentColor" style="width:48px;height:48px;opacity:.25"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7H8a2 2 0 00-2 2v26a2 2 0 002 2h32a2 2 0 002-2V23M34 3l11 11M34 3v11h11"/></svg></div>
+            <div class="angebot-badge-wrap"><span class="angebot-cat">Getränke</span><span class="angebot-discount">–50%</span></div>
+          </div>
+          <div class="angebot-body">
+            <div class="angebot-name">Getränk-Produkt</div>
+            <div class="angebot-mhd">Lagerüberschuss</div>
+            <div class="angebot-price"><span class="price-old">1,99 €</span><span class="price-new">0,99 €</span></div>
+          </div>
+        </div>
+        <div class="angebot-card reveal" style="transition-delay:.15s">
+          <div class="angebot-img-wrap">
+            <div class="angebot-img-placeholder"><svg fill="none" viewBox="0 0 48 48" stroke="currentColor" style="width:48px;height:48px;opacity:.25"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7H8a2 2 0 00-2 2v26a2 2 0 002 2h32a2 2 0 002-2V23M34 3l11 11M34 3v11h11"/></svg></div>
+            <div class="angebot-badge-wrap"><span class="angebot-cat">Milchprodukte</span><span class="angebot-discount">–30%</span></div>
+          </div>
+          <div class="angebot-body">
+            <div class="angebot-name">Milchprodukt</div>
+            <div class="angebot-mhd">MHD: diese Woche</div>
+            <div class="angebot-price"><span class="price-old">2,79 €</span><span class="price-new">1,99 €</span></div>
+          </div>
+        </div>
+        <div class="angebot-card reveal" style="transition-delay:.2s">
+          <div class="angebot-img-wrap">
+            <div class="angebot-img-placeholder"><svg fill="none" viewBox="0 0 48 48" stroke="currentColor" style="width:48px;height:48px;opacity:.25"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7H8a2 2 0 00-2 2v26a2 2 0 002 2h32a2 2 0 002-2V23M34 3l11 11M34 3v11h11"/></svg></div>
+            <div class="angebot-badge-wrap"><span class="angebot-cat">Snacks</span><span class="angebot-discount">–45%</span></div>
+          </div>
+          <div class="angebot-body">
+            <div class="angebot-name">Snack-Produkt</div>
+            <div class="angebot-mhd">Restposten</div>
+            <div class="angebot-price"><span class="price-old">2,49 €</span><span class="price-new">1,39 €</span></div>
+          </div>
+        </div>
+        <div class="angebot-card reveal" style="transition-delay:.25s">
+          <div class="angebot-img-wrap">
+            <div class="angebot-img-placeholder"><svg fill="none" viewBox="0 0 48 48" stroke="currentColor" style="width:48px;height:48px;opacity:.25"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7H8a2 2 0 00-2 2v26a2 2 0 002 2h32a2 2 0 002-2V23M34 3l11 11M34 3v11h11"/></svg></div>
+            <div class="angebot-badge-wrap"><span class="angebot-cat">Konserven</span><span class="angebot-discount">–25%</span></div>
+          </div>
+          <div class="angebot-body">
+            <div class="angebot-name">Konserven-Produkt</div>
+            <div class="angebot-mhd">Kurzläufig</div>
+            <div class="angebot-price"><span class="price-old">1,79 €</span><span class="price-new">1,35 €</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="reveal" style="text-align:center;color:var(--gray-dark);margin-top:2rem;font-size:.875rem">Aktuelle Angebote nur in den Filialen – Sortiment wechselt täglich.</p>
+    </div>
+  </section>
+
+</div><!-- /page-privat -->
+
+<!-- GESCHAEFTSPARTNER PAGE -->
+<div id="page-b2b" style="display:none">
+
+  <div class="page-hero">
+    <h1>Für Geschäftspartner</h1>
+    <p>Deutschlands führender B2B-Partner für Kühl- und Tiefkühlware</p>
+  </div>
+
+  <!-- NACHHALTIGKEIT -->
+  <section style="background:#111;padding:4rem 1.5rem">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2.5rem" class="reveal">
+        <div class="section-label yellow center"></div>
+        <h2 style="color:white">Nachhaltigkeit</h2>
+      </div>
+      <div class="ueber-grid">
+        <div class="reveal">
+          <div class="section-label yellow"></div>
+          <h2 style="color:white">Gemeinsam gegen Verschwendung</h2>
+          <p style="color:rgba(255,255,255,.72);margin-top:1rem;line-height:1.8">Lagerüberschüsse, kurzläufige Ware, Verpackungsschäden – was für Sie ein Problem darstellt, ist für uns eine Chance. Wir sorgen dafür, dass gute Produkte nicht vernichtet werden.</p>
+        </div>
+        <div class="reveal" style="transition-delay:.15s">
+          <div class="section-label"></div>
+          <h2 style="color:white">Ihr Nachhaltigkeitsbeitrag</h2>
+          <p style="color:rgba(255,255,255,.72);margin-top:1rem;line-height:1.8">Durch die Zusammenarbeit mit Im Angebot vermeiden Sie aktiv Lebensmittelverschwendung, erfüllen Ihre ESG-Ziele und erhalten faire Konditionen für Ihre Ware.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WER WIR SIND -->
+  <section style="background:#181818;padding:4rem 1.5rem">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2.5rem" class="reveal">
+        <div class="section-label yellow center"></div>
+        <h2 style="color:white">Wer wir sind</h2>
+        <p style="color:rgba(255,255,255,.55);margin-top:.5rem">Ihr erfahrener Partner seit über 30 Jahren</p>
+      </div>
+      <div class="ueber-grid">
+        <div class="reveal">
+          <p style="color:rgba(255,255,255,.72);line-height:1.9;font-size:1.05rem">Im Angebot OHG ist seit 1990 in Mitteldeutschland tätig und hat sich zum Nr. 1 B2B-Partner für Kühl- und Tiefkühlware entwickelt. Hersteller und Produzenten in ganz Deutschland vertrauen auf unsere Diskretion, unsere Logistik und unsere Schnelligkeit.</p>
+        </div>
+        <div class="reveal" style="transition-delay:.15s">
+          <div class="stat-row">
+            <div class="stat-mini"><span class="stat-mini-val" style="color:var(--yellow)">8+</span><span class="stat-mini-label" style="color:rgba(255,255,255,.5)">Filialen</span></div>
+            <div class="stat-mini"><span class="stat-mini-val" style="color:var(--yellow)">30+</span><span class="stat-mini-label" style="color:rgba(255,255,255,.5)">Jahre Erfahrung</span></div>
+            <div class="stat-mini"><span class="stat-mini-val" style="color:var(--yellow)">Nr.1</span><span class="stat-mini-label" style="color:rgba(255,255,255,.5)">B2B-Partner</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B SERVICES -->
+  <section style="background:var(--black)">
+    <div class="section-inner">
+      <div class="section-label yellow center reveal"></div>
+      <h2 class="reveal" style="color:white;text-align:center">Ihr B2B-Partner Nr. 1</h2>
+      <p class="b2b-subtitle reveal" style="color:rgba(255,255,255,.7)">Deutschlands führender Partner für Kühl- und Tiefkühlware</p>
+      <p class="b2b-intro reveal" style="color:rgba(255,255,255,.65)">Hersteller und Produzenten vertrauen auf Im Angebot, wenn es um die diskrete und effiziente Verwertung von Lagerware, Produktionsüberschüssen und kurzläufigen Produkten geht.</p>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div>
+          <h3>Flexible Warenannahme</h3>
+          <p>Schnelle und unkomplizierte Übernahme Ihrer Ware – zu fairen Konditionen und kurzfristig möglich.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.1s">
+          <div class="service-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg></div>
+          <h3>Individuelle Logistik</h3>
+          <p>Eigenes Lager in der Nähe von Leipzig mit leistungsstarkem Distributionsnetz.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.2s">
+          <div class="service-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div>
+          <h3>All-in-One-Lösungen</h3>
+          <p>Von der Warenannahme über Lagerung bis zum Verkauf – alles aus einer Hand.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.3s">
+          <div class="service-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div>
+          <h3>Vertrauliches Produktmanagement</h3>
+          <p>Diskreter Umgang mit Ihrer Ware und Marke – auf Wunsch ohne öffentliche Markennennungen.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.4s">
+          <div class="service-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
+          <h3>Flexible Abrechnung</h3>
+          <p>Individuelle Zahlungskonditionen und Abrechnungsmodelle, abgestimmt auf Ihre Bedürfnisse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section id="cta-banner">
+    <div class="section-inner reveal">
+      <h2>Werden Sie unser B2B-Partner</h2>
+      <p>Sie sind Hersteller, Produzent oder Händler und haben kurzläufige Ware oder Überschüsse? Wir machen Ihnen ein unverbindliches Angebot.</p>
+      <a href="#kontakt-b2b" class="btn btn-yellow">Jetzt B2B-Anfrage stellen →</a>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt-b2b" style="background:white">
+    <div class="section-inner">
+      <div class="section-label reveal"></div>
+      <h2 class="reveal" style="margin-bottom:2.5rem">Kontakt &amp; B2B-Anfragen</h2>
+      <div class="kontakt-grid">
+        <div class="reveal">
+          <h3 style="margin-bottom:1.5rem">B2B-Anfrage stellen</h3>
+          <form id="contactForm" onsubmit="submitForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name *</label>
+                <input type="text" id="name" required placeholder="Ihr Name" />
+              </div>
+              <div class="form-group">
+                <label for="company">Unternehmen</label>
+                <input type="text" id="company" placeholder="Firmenname" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">E-Mail *</label>
+                <input type="email" id="email" required placeholder="ihre@email.de" />
+              </div>
+              <div class="form-group">
+                <label for="phone">Telefon</label>
+                <input type="tel" id="phone" placeholder="+49 ..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Betreff</label>
+              <input type="text" id="subject" placeholder="Worum geht es?" />
+            </div>
+            <div class="form-group">
+              <label for="message">Ihre Nachricht *</label>
+              <textarea id="message" required placeholder="Beschreiben Sie Ihr Anliegen..."></textarea>
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-start;gap:.75rem">
+              <input type="checkbox" id="dsgvo" required style="width:auto;margin-top:.15rem;flex-shrink:0" />
+              <label for="dsgvo" style="font-weight:400;color:var(--gray-dark);font-size:.875rem">Ich habe die <a href="#" style="text-decoration:underline;color:var(--black)">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten einverstanden. *</label>
+            </div>
+            <button type="submit" class="btn-submit">Anfrage senden</button>
+          </form>
+          <div class="form-success" id="formSuccess" style="display:none">
+            ✓ Vielen Dank! Wir melden uns so schnell wie möglich.
+          </div>
+        </div>
+        <div class="reveal" style="transition-delay:.15s">
+          <div class="contact-info">
+            <h3>Direkter Kontakt</h3>
+            <div class="contact-item">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <div>
+                <div class="contact-label">Hauptsitz</div>
+                <div class="contact-value">Im Angebot OHG<br>Lausicker Str. 8<br>04668 Grimma</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <div>
+                <div class="contact-label">Telefon</div>
+                <div class="contact-value"><a href="tel:034379779966">03437-9779966</a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <div>
+                <div class="contact-label">E-Mail</div>
+                <div class="contact-value"><a href="mailto:info@imangebot.com">info@imangebot.com</a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <div>
+                <div class="contact-label">Instagram</div>
+                <div class="contact-value"><a href="https://instagram.com/im_angebot" target="_blank">@im_angebot</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="b2b-reasons">
+            <h3>Warum Im Angebot?</h3>
+            <div class="reason-item"><div class="reason-num">1</div><div class="reason-text">Schnelle, unkomplizierte Abwicklung</div></div>
+            <div class="reason-item"><div class="reason-num">2</div><div class="reason-text">Diskreter Umgang mit Ihrer Marke</div></div>
+            <div class="reason-item"><div class="reason-num">3</div><div class="reason-text">Eigene Logistik und Lagerkapazitäten</div></div>
+            <div class="reason-item"><div class="reason-num">4</div><div class="reason-text">Erfahrener Partner seit über 30 Jahren</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-b2b -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <div class="footer-logo-badge">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 9.75L12 3l9 6.75V21a1 1 0 01-1 1H5a1 1 0 01-1-1V9.75z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 22V12h6v10"/>
+          </svg>
+          <span>IM ANGEBOT</span>
+        </div>
+        <p class="footer-tagline">Guten Lebensmitteln eine zweite Chance geben.</p>
+      </div>
+      <div>
+        <div class="footer-title">Kontakt</div>
+        <address>
+          Im Angebot OHG<br>
+          Lausicker Str. 8<br>
+          04668 Grimma<br><br>
+          <a href="tel:034379779966">03437-9779966</a><br>
+          <a href="mailto:info@imangebot.com">info@imangebot.com</a>
+        </address>
+      </div>
+      <div>
+        <div class="footer-title">Folgen Sie uns</div>
+        <div class="footer-social">
+          <a href="https://instagram.com/im_angebot" target="_blank">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            @im_angebot
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Im Angebot OHG. Alle Rechte vorbehalten.</span>
+      <div class="footer-links">
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Jahr
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile Menü
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ── GOOEY NAV (Vanilla JS port of react-bits GooeyNav) ──
+  const GN = (() => {
+    const COLORS = ['var(--gn-c1)', 'var(--gn-c2)', 'var(--gn-c3)', 'var(--gn-c4)'];
+    const PARTICLE_COUNT = 15;
+    const PARTICLE_DIST = [90, 10];
+    const PARTICLE_R = 100;
+    const ANIM_TIME = 600;
+    const TIME_VAR = 300;
+
+    let container, pill;
+
+    const noise = n => n / 2 - Math.random() * n;
+
+    function getXY(dist, idx, total) {
+      const angle = ((360 + noise(8)) / total) * idx * (Math.PI / 180);
+      return [dist * Math.cos(angle), dist * Math.sin(angle)];
+    }
+
+    function movePill(li, instant) {
+      if (!pill || !container) return;
+      const cr = container.getBoundingClientRect();
+      const lr = li.getBoundingClientRect();
+      if (instant) pill.style.transition = 'none';
+      pill.style.left   = `${lr.left - cr.left}px`;
+      pill.style.top    = `${lr.top  - cr.top}px`;
+      pill.style.width  = `${lr.width}px`;
+      pill.style.height = `${lr.height}px`;
+      if (instant) {
+        pill.offsetWidth; // force reflow
+        pill.style.transition = 'left .45s var(--linear-ease), top .45s var(--linear-ease), width .45s var(--linear-ease), height .45s var(--linear-ease)';
+      }
+    }
+
+    function makeParticles(li) {
+      if (!container) return;
+      const cr = container.getBoundingClientRect();
+      const lr = li.getBoundingClientRect();
+      const cx = lr.left - cr.left + lr.width  / 2;
+      const cy = lr.top  - cr.top  + lr.height / 2;
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const t   = ANIM_TIME * 2 + noise(TIME_VAR * 2);
+        const rot = noise(PARTICLE_R / 10);
+        const rotVal = rot > 0 ? (rot + PARTICLE_R / 20) * 10 : (rot - PARTICLE_R / 20) * 10;
+        const [sx, sy] = getXY(PARTICLE_DIST[0], PARTICLE_COUNT - i, PARTICLE_COUNT);
+        const [ex, ey] = getXY(PARTICLE_DIST[1] + noise(7), PARTICLE_COUNT - i, PARTICLE_COUNT);
+        const scale = 1 + noise(0.2);
+        const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+
+        setTimeout(() => {
+          const p  = document.createElement('span');
+          const pt = document.createElement('span');
+          p.className  = 'gn-particle';
+          pt.className = 'gn-point';
+          p.style.cssText = `left:${cx - 8}px;top:${cy - 8}px;`;
+          p.style.setProperty('--start-x', `${sx}px`);
+          p.style.setProperty('--start-y', `${sy}px`);
+          p.style.setProperty('--end-x',   `${ex}px`);
+          p.style.setProperty('--end-y',   `${ey}px`);
+          p.style.setProperty('--time',    `${t}ms`);
+          p.style.setProperty('--scale',   `${scale}`);
+          p.style.setProperty('--rotate',  `${rotVal}deg`);
+          pt.style.setProperty('--color',  color);
+          p.appendChild(pt);
+          container.appendChild(p);
+          setTimeout(() => { try { container.removeChild(p); } catch {} }, t + 100);
+        }, 30);
+      }
+    }
+
+    function setActive(key) {
+      if (!container) return;
+      const allLi = container.querySelectorAll('li');
+      const target = container.querySelector(`#gnli-${key}`);
+      if (!target) return;
+      allLi.forEach(li => li.classList.remove('gn-active'));
+      target.classList.add('gn-active');
+      movePill(target, false);
+      makeParticles(target);
+    }
+
+    function init() {
+      container = document.getElementById('gooeyNavContainer');
+      pill      = document.getElementById('gooeyPill');
+      if (!container || !pill) return;
+
+      // Position pill instantly on first render
+      const initLi = container.querySelector('li.gn-active') || container.querySelector('li');
+      movePill(initLi, true);
+
+      // Click handlers
+      container.querySelectorAll('li').forEach(li => {
+        li.addEventListener('mousedown', () => {
+          if (li.classList.contains('gn-active')) return;
+          container.querySelectorAll('li').forEach(l => l.classList.remove('gn-active'));
+          li.classList.add('gn-active');
+          movePill(li, false);
+          makeParticles(li);
+        });
+      });
+
+      // Keep pill in sync on resize
+      const ro = new ResizeObserver(() => {
+        const active = container.querySelector('li.gn-active');
+        if (active) movePill(active, true);
+      });
+      ro.observe(container);
+    }
+
+    return { init, setActive };
+  })();
+
+  // Seitenwechsel
+  function showPage(page) {
+    ['home','privat','b2b'].forEach(function(p) {
+      document.getElementById('page-' + p).style.display = p === page ? 'block' : 'none';
+    });
+    ['home','privat','b2b'].forEach(function(p) {
+      var li = document.getElementById('gnli-' + p);
+      if (li) li.classList.toggle('gn-active', p === page);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(initReveal, 100);
+  }
+
+  // Kontaktformular (simuliert)
+  function submitForm(e) {
+    e.preventDefault();
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // ── SCROLL-DRIVEN FRAME ANIMATION ──
+  const TOTAL_FRAMES = 86;
+  const frameImages = new Array(TOTAL_FRAMES);
+  const heroCanvas = document.getElementById('heroCanvas');
+  const ctx = heroCanvas.getContext('2d');
+  const wrapper = document.getElementById('hero-wrapper');
+  const scrollBar = document.getElementById('scrollBar');
+  const contentEl = document.querySelector('.hero-content');
+  const skipBtn = document.getElementById('skipHero');
+
+  let canvasReady = false;
+
+  function drawFrameOnCanvas(img) {
+    if (!img || !img.complete || !img.naturalWidth) return;
+    if (!canvasReady) {
+      heroCanvas.width  = img.naturalWidth;
+      heroCanvas.height = img.naturalHeight;
+      canvasReady = true;
+    }
+    ctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+    ctx.drawImage(img, 0, 0);
+  }
+
+  // Alle Frames vorladen – Frame 0 sofort zeichnen
+  for (let i = 0; i < TOTAL_FRAMES; i++) {
+    const img = new Image();
+    const num = String(i + 1).padStart(3, '0');
+    img.src = 'frames_webp/frame_' + num + '.webp';
+    if (i === 0) {
+      img.onload = function() { drawFrameOnCanvas(img); };
+    }
+    frameImages[i] = img;
+  }
+
+  // Messungen einmalig cachen
+  let wrapperTop = 0;
+  let scrollableHeight = 1;
+
+  function cacheMeasurements() {
+    wrapperTop = wrapper.offsetTop;
+    scrollableHeight = wrapper.offsetHeight - window.innerHeight;
+  }
+
+  cacheMeasurements();
+  window.addEventListener('resize', cacheMeasurements, { passive: true });
+
+  let rafId = null;
+  let lastFrameIdx = -1;
+  let skipAnimating = false;
+  let flyInDone = false;
+  let splitNaturalTop = 0;
+  const splitSection = document.getElementById('split-section');
+
+  // Fly-in: Split-Sektion fixed an Viewport-Unterkante schieben
+  function triggerSplitFlyIn() {
+    if (flyInDone || !splitSection) return;
+    flyInDone = true;
+    splitNaturalTop = splitSection.getBoundingClientRect().top + window.scrollY;
+    splitSection.classList.add('hero-fly-init');
+    splitSection.offsetHeight; // reflow erzwingen
+    splitSection.classList.add('hero-fly-in');
+  }
+
+  // Release: fixed entfernen, Scroll synchronisieren → nahtloser Übergang
+  function releaseSplitSection() {
+    if (!splitSection) return;
+    splitSection.style.transition = 'none';
+    splitSection.classList.remove('hero-fly-init', 'hero-fly-in');
+    // Scroll so, dass split section am Viewport-Boden liegt (wie beim fixed-Zustand)
+    window.scrollTo(0, splitNaturalTop - window.innerHeight + splitSection.offsetHeight);
+    // Transition nach einem Frame wieder aktivieren
+    requestAnimationFrame(function() {
+      splitSection.style.transition = '';
+    });
+  }
+
+  function syncFrames() {
+    rafId = null;
+    if (skipAnimating) return; // Skip-RAF läuft → Scroll-Update blockieren
+
+    const progress = Math.max(0, Math.min(1, (window.scrollY - wrapperTop) / scrollableHeight));
+    const frameIdx = Math.min(Math.floor(progress * (TOTAL_FRAMES - 1) + 0.5), TOTAL_FRAMES - 1);
+
+    if (frameIdx !== lastFrameIdx) {
+      drawFrameOnCanvas(frameImages[frameIdx]);
+      lastFrameIdx = frameIdx;
+    }
+
+    scrollBar.style.width = (progress * 100) + '%';
+
+    // Text: erste 18% ausblenden
+    contentEl.style.opacity = String(Math.max(0, 1 - progress / 0.18));
+
+    // Skip-Knopf: erste 25% ausblenden
+    if (skipBtn) skipBtn.style.opacity = String(Math.max(0, 1 - progress / 0.25));
+
+    // Ab 40%: Split-Sektion von unten einfahren
+    if (progress >= 0.4) triggerSplitFlyIn();
+  }
+
+  window.addEventListener('scroll', function() {
+    if (!rafId) rafId = requestAnimationFrame(syncFrames);
+  }, { passive: true });
+
+  syncFrames();
+
+  // Skip-Knopf: RAF-Loop spielt alle Frames in ~1.2s ohne Scrollen ab
+  if (skipBtn) {
+    skipBtn.addEventListener('click', function() {
+      if (skipAnimating) return;
+      skipAnimating = true;
+      skipBtn.style.opacity = '0';
+      skipBtn.style.pointerEvents = 'none';
+
+      const startFrame = Math.max(0, lastFrameIdx);
+      const remaining = TOTAL_FRAMES - 1 - startFrame;
+      const duration = 1200;
+      const startTime = performance.now();
+
+      function runSkip(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const frameIdx = Math.min(Math.floor(startFrame + remaining * t + 0.5), TOTAL_FRAMES - 1);
+
+        drawFrameOnCanvas(frameImages[frameIdx]);
+        lastFrameIdx = frameIdx;
+        scrollBar.style.width = (frameIdx / (TOTAL_FRAMES - 1) * 100) + '%';
+        contentEl.style.opacity = '0';
+
+        if (frameIdx / (TOTAL_FRAMES - 1) >= 0.4) triggerSplitFlyIn();
+
+        if (t < 1) {
+          requestAnimationFrame(runSkip);
+        } else {
+          skipAnimating = false;
+          releaseSplitSection();
+        }
+      }
+
+      requestAnimationFrame(runSkip);
+    });
+  }
+
+  // ── SCROLL REVEAL ──
+  function initReveal() {
+    const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .section-label');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    els.forEach(el => { if (!el.classList.contains('visible')) obs.observe(el); });
+  }
+
+  initReveal();
+
+  // GooeyNav initialisieren (nach erstem Paint)
+  requestAnimationFrame(() => requestAnimationFrame(() => GN.init()));
+
+
+  // ── HERO WORD SPLIT ──
+  function initHeroWordSplit() {
+    const h1 = document.querySelector('.hero-text-box h1');
+    if (!h1 || h1.dataset.split) return;
+    h1.dataset.split = '1';
+    const words = h1.textContent.trim().split(' ');
+    h1.textContent = '';
+    words.forEach((word, i) => {
+      const wrap = document.createElement('span');
+      wrap.className = 'hero-word-wrap';
+      const inner = document.createElement('span');
+      inner.className = 'hero-word text-gradient';
+      inner.textContent = word;
+      inner.style.animationDelay = `${i * 0.1}s`;
+      wrap.appendChild(inner);
+      h1.appendChild(wrap);
+      if (i < words.length - 1) h1.appendChild(document.createTextNode(' '));
+    });
+  }
+  initHeroWordSplit();
+
+  // ── COUNTER ANIMATION ──
+  function initCounters() {
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    document.querySelectorAll('.stat-value[data-count]').forEach(el => {
+      const to   = parseInt(el.dataset.count, 10);
+      const from = parseInt(el.dataset.from  || '0', 10);
+      const pre  = el.dataset.before || '';
+      const post = el.dataset.after  || '';
+      const obs = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        obs.disconnect();
+        const t0 = performance.now();
+        const tick = now => {
+          const p = Math.min(1, (now - t0) / 1200);
+          el.textContent = pre + Math.round(from + (to - from) * easeOut(p)) + post;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, { threshold: 0.5 });
+      obs.observe(el);
+    });
+  }
+  initCounters();
+
+  // ── SERVICE CARD 3D TILT ──
+  function initServiceTilt() {
+    const grid = document.querySelector('#b2b .services-grid');
+    if (!grid) return;
+    grid.querySelectorAll('.service-card').forEach(card => {
+      card.style.transformStyle = 'preserve-3d';
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width  - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) scale(1.04)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  }
+  initServiceTilt();
+
+  // ── MAGNETIC BUTTONS ──
+  function initMagneticButtons() {
+    document.querySelectorAll('.btn-yellow, .bubble-cta').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width  / 2) * 0.28;
+        const dy = (e.clientY - r.top  - r.height / 2) * 0.28;
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+  }
+  initMagneticButtons();
+</script>
+</body>
+</html>
